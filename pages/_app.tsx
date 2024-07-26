@@ -2,6 +2,7 @@ import '@/styles/globals.css'
 import type { AppProps } from 'next/app'
 import { createBrowserSupabaseClient } from '@supabase/auth-helpers-nextjs'
 import { SessionContextProvider } from '@supabase/auth-helpers-react'
+import { Session } from '@supabase/supabase-js'
 import { useState } from 'react'
 
 function MyApp({ Component, pageProps }: AppProps) {
@@ -10,7 +11,7 @@ function MyApp({ Component, pageProps }: AppProps) {
   return (
     <SessionContextProvider
       supabaseClient={supabaseClient}
-      initialSession={pageProps.initialSession}
+      initialSession={pageProps.initialSession as Session}
     >
       <Component {...pageProps} />
     </SessionContextProvider>
