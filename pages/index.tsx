@@ -32,6 +32,8 @@ export default function Home() {
           startAccessor="start"
           endAccessor="end"
           style={{ height: 'calc(100vh - 100px)' }}
+          views={['month', 'week', 'day']}
+          defaultView="month"
         />
       </div>
     </Layout>
