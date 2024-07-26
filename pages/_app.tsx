@@ -5,13 +5,13 @@ import { SessionContextProvider } from '@supabase/auth-helpers-react'
 import { Session } from '@supabase/supabase-js'
 import { useState } from 'react'
 
-function MyApp({ Component, pageProps }: AppProps) {
+function MyApp({ Component, pageProps }: AppProps<{initialSession: Session}>) {
   const [supabaseClient] = useState(() => createBrowserSupabaseClient())
 
   return (
     <SessionContextProvider
       supabaseClient={supabaseClient}
-      initialSession={pageProps.initialSession as Session}
+      initialSession={pageProps.initialSession}
     >
       <Component {...pageProps} />
     </SessionContextProvider>
