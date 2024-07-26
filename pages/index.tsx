@@ -25,13 +25,13 @@ export default function Home() {
 
   return (
     <Layout>
-      <div className="p-4">
+      <div className="p-4 h-[calc(100vh-64px)]">
         <Calendar
           localizer={localizer}
           events={events}
           startAccessor="start"
           endAccessor="end"
-          style={{ height: 'calc(100vh - 100px)' }}
+          style={{ height: '100%' }}
           views={['month', 'week', 'day']}
           defaultView="month"
         />

@@ -20,7 +20,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           <div className="flex justify-between h-16">
             <div className="flex">
               <Link href="/" className="flex-shrink-0 flex items-center">
-                Calendar App
+                <span className="text-xl font-bold text-indigo-600">Calendar App</span>
               </Link>
             </div>
             <div className="flex items-center">
@@ -43,7 +43,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           </div>
         </div>
       </nav>
-      <main>{children}</main>
+      <main className="container mx-auto mt-4">{children}</main>
     </div>
   )
 }
