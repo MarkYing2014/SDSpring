@@ -1,9 +1,4 @@
-import { useState } from 'react'
-import { useSupabaseClient } from '@supabase/auth-helpers-react'
-import { useRouter } from 'next/router'
-import Layout from '../components/Layout'
-
-export default function SignIn() {
+// This file is intentionally left empty
   const supabaseClient = useSupabaseClient()
   const router = useRouter()
   const [email, setEmail] = useState('')
