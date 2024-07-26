@@ -3,30 +3,24 @@ import { Calendar, momentLocalizer } from 'react-big-calendar'
 import moment from 'moment'
 import 'react-big-calendar/lib/css/react-big-calendar.css'
 import Layout from '../components/Layout'
-import { useUser, useSupabaseClient } from '@supabase/auth-helpers-react'
+import { useSupabaseClient } from '@supabase/auth-helpers-react'
 import { useRouter } from 'next/router'
 
 const localizer = momentLocalizer(moment)
 
 export default function Home() {
-  const user = useUser()
   const supabase = useSupabaseClient()
   const router = useRouter()
   const [events, setEvents] = useState([])
 
   useEffect(() => {
-    if (!user) {
-      router.push('/signin')
-    } else {
-      fetchEvents()
-    }
-  }, [user, router])
+    fetchEvents()
+  }, [])
 
   const fetchEvents = async () => {
     const { data, error } = await supabase
       .from('events')
       .select('*')
-      .eq('user_id', user.id)
 
     if (error) {
       console.error('Error fetching events:', error)
@@ -45,10 +39,6 @@ export default function Home() {
 
   const handleSelectEvent = (event) => {
     router.push(`/edit-event/${event.id}`)
-  }
-
-  if (!user) {
-    return null
   }
 
   return (
