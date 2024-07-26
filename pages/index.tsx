@@ -60,8 +60,7 @@ export default function Home() {
           startAccessor="start"
           endAccessor="end"
           style={{ height: '100%' }}
-          views={['month', 'week', '
-day']}
+          views={['month', 'week', 'day']}
           defaultView="month"
           selectable
           onSelectSlot={handleSelectSlot}
