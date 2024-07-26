@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Calendar, momentLocalizer } from 'react-big-calendar'
 import moment from 'moment'
 import 'react-big-calendar/lib/css/react-big-calendar.css'
@@ -13,8 +13,13 @@ export default function Home() {
   const router = useRouter()
   const [events, setEvents] = useState([])
 
+  useEffect(() => {
+    if (!user) {
+      router.push('/signin')
+    }
+  }, [user, router])
+
   if (!user) {
-    router.push('/signin')
     return null
   }
 
