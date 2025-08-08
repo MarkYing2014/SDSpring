@@ -1,10 +1,8 @@
 
-import { ArrowRight,Code,Cpu,Layers,MessageSquare,Smartphone} from 'lucide-react'
-import { useIsMobile } from '../hooks/use-mobile'
+import { Code, Cpu, Layers } from 'lucide-react'
 import { motion } from 'framer-motion';
 
 const Hero = () => {
-    const isMobile = useIsMobile();
     const containerVariant = {
         hidden: {
             opacity: 0,
@@ -35,12 +33,7 @@ const Hero = () => {
             },
         },
     };
-    const scrollToContact = () => {
-        const contactSection = document.getElementById('contact');
-        if (contactSection) {
-            contactSection.scrollIntoView({ behavior: 'smooth' });
-        }
-    };
+
 
 
     return (
